@@ -23,7 +23,12 @@ def create_app():
     mongo_uri = os.getenv("MONGODB_URI", "mongodb://localhost:27017")
     db_name = os.getenv("MONGO_DB_NAME", "investment_property_db")
     app.config["MONGO_URI"] = f"{mongo_uri}/{db_name}"
-    app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY", "super-secret")
+    jwt_secret = os.getenv("JWT_SECRET_KEY")
+    if not jwt_secret:
+        raise RuntimeError(
+            "JWT_SECRET_KEY is not set. Copy backend/.env.example to backend/.env."
+        )
+    app.config["JWT_SECRET_KEY"] = jwt_secret
 
     mongo.init_app(app)
     jwt.init_app(app)

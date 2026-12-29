@@ -1,3 +1,4 @@
+import os
 from flask import Blueprint, request, jsonify, session, redirect, url_for, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_jwt_extended import (
@@ -14,8 +15,8 @@ from flask_dance.contrib.google import make_google_blueprint, google
 
 # Google OAuth Blueprint
 google_bp = make_google_blueprint(
-    client_id="633491235042-ueue6v248c0had83et1tecrpnqhsm6ou.apps.googleusercontent.com",
-    client_secret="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",
+    client_id=os.getenv("GOOGLE_CLIENT_ID"),
+    client_secret=os.getenv("GOOGLE_CLIENT_SECRET"),
     redirect_url="/api/auth/google/callback",
     scope=["profile", "email"],
 )

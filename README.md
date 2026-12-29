@@ -49,7 +49,7 @@ cd ../src
 npm install
 npm run dev
 
-⚠️ Make sure to configure .env files for both backend and frontend with proper Mongo URI, JWT secret, and base URLs.
+⚠️ Before starting the backend, copy backend/.env.example to backend/.env and set your own JWT_SECRET_KEY. Set the frontend base URLs in its own .env file. Never commit .env files.
 
 🔒 Authentication
 
